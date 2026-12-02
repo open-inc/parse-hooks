@@ -1,6 +1,6 @@
 {
   "name": "@openinc/parse-hooks",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "packageManager": "pnpm@12.25.1",
   "description": "React Hooks for Parse Server",
   "author": "open.INC GmbH <info@openinc.de> (https://openinc.de)",

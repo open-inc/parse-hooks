@@ -1,3 +1,10 @@
+## [1.0.4](https://github.com/open-inc/parse-hooks/compare/v1.0.3...v1.0.4) (2026-12-02)
+
+
+### Bug Fixes
+
+* support react 19 and migrate release to semantic-release-action ([fd6ebfc](https://github.com/open-inc/parse-hooks/commit/fd6ebfc79935e7e4dfd10ab86d2eadee9baec1c5))
+
 ## [1.0.3](https://github.com/open-inc/parse-hooks/compare/v1.0.2...v1.0.3) (2026-05-06)
 
 
