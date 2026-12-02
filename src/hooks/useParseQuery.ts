@@ -18,8 +18,10 @@ export function useParseQuery<T extends Parse.Object>(
     reloadThrottle?: number;
   }
 ): Result<T> {
-  const subscriptionRef = React.useRef<LiveQuerySubscription>();
-  const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>();
+  const subscriptionRef = React.useRef<LiveQuerySubscription | undefined>(
+    undefined
+  );
+  const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const throttleRef = React.useRef<boolean>(false);
 
   const initialState = {

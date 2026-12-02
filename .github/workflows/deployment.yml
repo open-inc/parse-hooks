@@ -3,6 +3,7 @@ name: Deployment
 on:
   push:
     branches: [master]
+  workflow_dispatch:
 
 jobs:
   release:
@@ -13,33 +14,46 @@ jobs:
       packages: write
       pull-requests: write
       issues: write
+      id-token: write # npm provenance / trusted publishing
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node
         id: setup-node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           registry-url: "https://registry.npmjs.org/"
           scope: "@openinc"
           cache: "pnpm"
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build the project
         run: pnpm run build
 
       - name: Semantic Release 🚀
         id: semantic
-        run: npx semantic-release --branches master
+        uses: cycjimmy/semantic-release-action@v8
+        with:
+          semantic_version: 25
+          branches: master
+          extra_plugins: |
+            @semantic-release/changelog@^7
+            @semantic-release/commit-analyzer@^13
+            @semantic-release/git@^11
+            @semantic-release/github@^12
+            @semantic-release/npm@^13
+            @semantic-release/release-notes-generator@^14
+            semantic-release-export-data@^1
         env:
           GITHUB_TOKEN: ${{ secrets.OPENINC_SEMANTIC_RELEASE }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN_ORG_OPENINC }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN_ORG_OPENINC }}
